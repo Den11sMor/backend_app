@@ -77,6 +77,11 @@ CREATE TABLE `usuario_intereses` (
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `usuarios` (
+  `rol` varchar(32) NOT NULL DEFAULT 'ESTUDIANTE',
+  `version_sesion` bigint NOT NULL DEFAULT 0,
+  `recuperacion_hash` varchar(64) DEFAULT NULL,
+  `intentos_recuperacion` int NOT NULL DEFAULT 0,
+  `bloqueo_recuperacion` datetime(6) DEFAULT NULL,
   `id_usuario` bigint NOT NULL AUTO_INCREMENT,
   `activo` bit(1) DEFAULT NULL,
   `correo` varchar(150) COLLATE utf8mb4_unicode_ci NOT NULL,

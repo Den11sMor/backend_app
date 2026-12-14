@@ -1,60 +1,28 @@
-
 package com.mastermartini.backend.config;
-
-import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.*;
 import org.springframework.http.HttpMethod;
-import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
-
-@Configuration
-@EnableWebSecurity
+@Configuration @EnableWebSecurity
 public class SecurityConfig {
-
-    // Encripta las contraseñas de los usuarios
-    @Bean
-    public PasswordEncoder passwordEncoder() {
-        return new BCryptPasswordEncoder();
-    }
-
-    // Configura la seguridad de las rutas
-    @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http)
-            throws Exception {
-
-        http
-                .csrf(csrf -> csrf.disable())
-
-                .sessionManagement(session ->
-                        session.sessionCreationPolicy(
-                                SessionCreationPolicy.STATELESS
-                        )
-                )
-
-                .authorizeHttpRequests(auth -> auth
-                        .requestMatchers(
-                                HttpMethod.POST,
-                                "/api/usuarios/registro",
-                                "/api/usuarios/login"
-                        ).permitAll()
-
-                        .requestMatchers(
-                                HttpMethod.GET,
-                                "/api/intereses"
-                        ).permitAll()
-
-                        .anyRequest().authenticated()
-                )
-
-                .oauth2ResourceServer(oauth2 ->
-                        oauth2.jwt(Customizer.withDefaults())
-                );
-
-        return http.build();
-    }
+ @Bean public PasswordEncoder passwordEncoder() { return new BCryptPasswordEncoder(); }
+ @Bean public SecurityFilterChain securityFilterChain(HttpSecurity http, AutenticacionActual actual) throws Exception {
+  http.csrf(c->c.disable()).sessionManagement(s->s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+   .authorizeHttpRequests(a->a
+    .requestMatchers(HttpMethod.POST,"/api/usuarios/registro","/api/usuarios/login","/api/usuarios/recuperar").permitAll()
+    .requestMatchers(HttpMethod.GET,"/api/intereses","/api/estado").permitAll()
+    .requestMatchers("/api/usuarios/me","/api/usuarios/recuperacion-codigo").authenticated()
+    .requestMatchers("/api/usuarios","/api/usuarios/*/rol").hasRole("ADMINISTRADOR")
+    .requestMatchers(HttpMethod.GET,"/api/cursos/**","/api/recetas/**","/api/videos/**","/api/contenidos/**").authenticated()
+    .requestMatchers("/api/cursos/**","/api/videos/**").hasAnyRole("ADMINISTRADOR","INSTRUCTOR")
+    .requestMatchers("/api/recetas/**").hasAnyRole("ADMINISTRADOR","EDITOR")
+    .requestMatchers("/api/contenidos/**").hasRole("ADMINISTRADOR")
+    .anyRequest().authenticated())
+   .oauth2ResourceServer(o->o.jwt(j->j.jwtAuthenticationConverter(actual)));
+  return http.build();
+ }
 }

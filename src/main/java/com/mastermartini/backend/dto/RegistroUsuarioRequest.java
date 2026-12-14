@@ -24,7 +24,7 @@ public class RegistroUsuarioRequest {
 
     // Contraseña que posteriormente se cifrará con BCrypt.
     @NotBlank
-    @Size(min = 8, message = "La contraseña debe tener al menos 8 caracteres")
+    @com.mastermartini.backend.shared.ClaveValida
     private String password;
 
     // URL o dirección de la fotografía del usuario.

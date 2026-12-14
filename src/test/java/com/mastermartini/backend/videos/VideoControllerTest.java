@@ -13,7 +13,7 @@ import org.springframework.http.MediaType;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 
-@org.springframework.security.test.context.support.WithMockUser
+@org.springframework.security.test.context.support.WithMockUser(roles="ADMINISTRADOR")
 @SpringBootTest
 @AutoConfigureMockMvc
 @ActiveProfiles("test")

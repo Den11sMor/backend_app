@@ -3,6 +3,10 @@ package com.mastermartini.backend.dto;
 // DTO que representa la información pública de un usuario.
 public class UsuarioResponse {
 
+    private com.mastermartini.backend.entity.Rol rol = com.mastermartini.backend.entity.Rol.ESTUDIANTE;
+    public com.mastermartini.backend.entity.Rol getRol() { return rol; }
+    public void setRol(com.mastermartini.backend.entity.Rol valor) { rol=valor; }
+
     // Identificador del usuario.
     private Long idUsuario;
 

@@ -97,12 +97,14 @@ public class UsuarioController {
     // Convierte una entidad Usuario en un DTO
     private UsuarioResponse convertirRespuesta(Usuario usuario) {
 
-        return new UsuarioResponse(
+        var respuesta = new UsuarioResponse(
                 usuario.getIdUsuario(),
                 usuario.getNombre(),
                 usuario.getCorreo(),
                 usuario.getTelefono(),
                 usuario.getFoto()
         );
+        respuesta.setRol(usuario.getRol());
+        return respuesta;
     }
 }

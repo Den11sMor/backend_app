@@ -40,7 +40,7 @@ class FlujoEquipoTest {
  private long registrar(String correo) throws Exception {
   var r=mvc.perform(post("/api/usuarios/registro").contentType(MediaType.APPLICATION_JSON).content(datos(correo,"Cocina")))
    .andExpect(status().isOk()).andExpect(jsonPath("$.passwordHash").doesNotExist()).andReturn();
-  return json.readTree(r.getResponse().getContentAsString()).get("idUsuario").asLong();
+  long id=json.readTree(r.getResponse().getContentAsString()).get("idUsuario").asLong(); var u=usuarios.findById(id).orElseThrow(); u.setRol(com.mastermartini.backend.entity.Rol.ADMINISTRADOR); usuarios.save(u); return id;
  }
  private String token(String correo) throws Exception {
   var r=mvc.perform(post("/api/usuarios/login").contentType(MediaType.APPLICATION_JSON).content(json.writeValueAsString(Map.of("correo",correo,"password","Martini2026"))))
@@ -98,8 +98,8 @@ class FlujoEquipoTest {
   var previo=new com.mastermartini.backend.entity.Usuario("Usuario Previo","previo@test.cl","912345678",passwordEncoder.encode("Martini2026"));
   usuarios.saveAndFlush(previo);String jwt=token("previo@test.cl");
   assertNotNull(usuarios.findByCorreo("previo@test.cl").orElseThrow().getFechaRegistro());
-  mvc.perform(get("/api/usuarios").header("Authorization","Bearer "+jwt)).andExpect(status().isOk())
-   .andExpect(jsonPath("$[0].correo").value("previo@test.cl")).andExpect(jsonPath("$[0].passwordHash").doesNotExist());
+  mvc.perform(get("/api/usuarios/me").header("Authorization","Bearer "+jwt)).andExpect(status().isOk())
+   .andExpect(jsonPath("$.correo").value("previo@test.cl")).andExpect(jsonPath("$.passwordHash").doesNotExist());
   var general=contenidos.saveAndFlush(new com.mastermartini.backend.entity.Contenido(null,"Guía general","Contenido","General","10 min","Lectura de apoyo","Guía del equipo"));
   mvc.perform(get("/api/contenidos/"+general.getId()).header("Authorization","Bearer "+jwt)).andExpect(status().isOk())
    .andExpect(jsonPath("$.tipo").value("Contenido")).andExpect(jsonPath("$.titulo").value("Guía general"));

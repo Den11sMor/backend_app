@@ -156,6 +156,6 @@ public class UsuarioService {
         }
 
         // Genera el token JWT
-        return jwtService.generarToken(usuario.getCorreo());
+        return jwtService.generarToken(usuario.getCorreo(), usuario.getVersionSesion());
     }
 }

@@ -26,12 +26,17 @@ public class JwtService {
     // Genera un token JWT para el usuario
     public String generarToken(String correo) {
 
+        return generarToken(correo, 0);
+    }
+
+    public String generarToken(String correo, long version) {
         Instant ahora = Instant.now();
         Instant expiracion = ahora.plusSeconds(jwtExpiration);
 
         JwtClaimsSet claims = JwtClaimsSet.builder()
                 .issuer("master-martini")
                 .subject(correo)
+                .claim("version", version)
                 .issuedAt(ahora)
                 .expiresAt(expiracion)
                 .build();

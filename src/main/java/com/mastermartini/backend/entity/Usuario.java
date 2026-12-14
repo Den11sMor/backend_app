@@ -54,6 +54,26 @@ public class Usuario {
     @Column(name = "activo")
     private Boolean activo = true;
 
+    @Enumerated(EnumType.STRING)
+    @Column(nullable=false, columnDefinition="varchar(32) default 'ESTUDIANTE'")
+    private Rol rol = Rol.ESTUDIANTE;
+    @Column(nullable=false, columnDefinition="bigint default 0")
+    private long versionSesion;
+    @Column(length=64) private String recuperacionHash;
+    @Column(nullable=false, columnDefinition="int default 0") private int intentosRecuperacion;
+    private java.time.Instant bloqueoRecuperacion;
+
+    public Rol getRol() { return rol; }
+    public void setRol(Rol valor) { rol=valor; }
+    public long getVersionSesion() { return versionSesion; }
+    public void setVersionSesion(long valor) { versionSesion=valor; }
+    public String getRecuperacionHash() { return recuperacionHash; }
+    public void setRecuperacionHash(String valor) { recuperacionHash=valor; }
+    public int getIntentosRecuperacion() { return intentosRecuperacion; }
+    public void setIntentosRecuperacion(int valor) { intentosRecuperacion=valor; }
+    public java.time.Instant getBloqueoRecuperacion() { return bloqueoRecuperacion; }
+    public void setBloqueoRecuperacion(java.time.Instant valor) { bloqueoRecuperacion=valor; }
+
     // Constructor vacío requerido por JPA.
     public Usuario() {
     }

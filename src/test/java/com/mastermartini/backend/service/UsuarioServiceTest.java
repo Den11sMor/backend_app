@@ -87,7 +87,7 @@ class UsuarioServiceTest {
         u.setActivo(true);
         when(usuarioRepository.findByCorreo("ana@test.com")).thenReturn(Optional.of(u));
         when(passwordEncoder.matches("secreto", "hash")).thenReturn(true);
-        when(jwtService.generarToken("ana@test.com")).thenReturn("token");
+        when(jwtService.generarToken("ana@test.com", 0)).thenReturn("token");
         assertEquals("token", service.iniciarSesion(" ANA@TEST.COM ", "secreto"));
     }
 

@@ -16,6 +16,10 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 // Clase encargada de manejar los errores de toda la API.
 @RestControllerAdvice
 public class GlobalExceptionHandler {
+    @ExceptionHandler(org.springframework.web.HttpRequestMethodNotSupportedException.class)
+    public ResponseEntity<?> metodoNoPermitido() {
+        return ResponseEntity.status(405).body(java.util.Map.of("mensaje", "Método HTTP no permitido"));
+    }
     @ExceptionHandler(CredencialesInvalidasException.class)
     public ResponseEntity<?> credenciales(CredencialesInvalidasException e) {
         return ResponseEntity.status(401).body(java.util.Map.of("mensaje", "Correo o contraseña incorrectos"));

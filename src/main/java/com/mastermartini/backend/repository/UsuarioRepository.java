@@ -12,6 +12,13 @@ import java.util.Optional;
 public interface UsuarioRepository extends JpaRepository<Usuario, Long> {
 
     Optional<Usuario> findByCorreo(String correo);
+    long countByRolAndActivoTrue(com.mastermartini.backend.entity.Rol rol);
+    @org.springframework.data.jpa.repository.Lock(jakarta.persistence.LockModeType.PESSIMISTIC_WRITE)
+    @Query("select u from Usuario u where u.rol = :rol and u.activo = true order by u.idUsuario")
+    java.util.List<Usuario> bloquearAdministradores(@Param("rol") com.mastermartini.backend.entity.Rol rol);
+    @org.springframework.data.jpa.repository.Lock(jakarta.persistence.LockModeType.PESSIMISTIC_WRITE)
+    @Query("select u from Usuario u where lower(u.correo) = lower(:correo)")
+    Optional<Usuario> bloquearPorCorreo(@Param("correo") String correo);
 
     @Query("""
             SELECT u
